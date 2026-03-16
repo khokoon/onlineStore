@@ -90,4 +90,13 @@ class Product extends Model
         ]);
     }
     
+//This function will calculate the total price of the products in the cart by multiplying the price of each product by its quantity and summing them up.
+    public static function sumPricesByQuantity($products, $productsInSession)
+    {
+        $total = 0;
+        foreach($products as $product){
+            $total = $total + ($product->getPrice() * $productsInSession[$product->getId()]);
+        }
+        return $total;
+    }
 }

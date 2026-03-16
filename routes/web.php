@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdminHomeController;
 use App\Http\Controllers\Admin\AdminProductController;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Auth;
@@ -11,8 +12,14 @@ Route::get('/', [HomeController::class, 'index'])->name('home.index');
 
 Route::get('/about', [HomeController::class, 'about'])->name('home.about');
 
+//Product Routes
 Route::get('/products', [ProductController::class, 'index'])->name('product.index');
 Route::get('/products/{id}', [ProductController::class, 'show'])->name('product.show');
+
+//Cart Routes
+Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+Route::get('/cart/delete', [CartController::class, 'delete'])->name('cart.delete');
+Route::post('/cart/add/{id}', [CartController::class, 'add'])->name('cart.add');
 
 
 //Admin Routes
@@ -28,6 +35,8 @@ Route::middleware('admin')->group(function(){
     //updated data submit route
     Route::put('/admin/products/{id}/update', [AdminProductController::class, 'update'])->name('admin.product.update');
 }) ;
+
+
 
 
 Auth::routes();

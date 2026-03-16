@@ -42,5 +42,5 @@ class CartController extends Controller
         $request->session()->forget('products');
         return back();
     }
-    
+
 }
