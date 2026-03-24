@@ -3,7 +3,20 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Item;
 
+
+/**
+ * PRODUCT ATTRIBUTES
+ * $this->attributes['id'] - int - contains the product primary key (id)
+ * $this->attributes['name'] - string - contains the product name
+ * $this->attributes['description'] - string - contains the product description
+ * $this->attributes['image'] - string - contains the product image
+ * $this->attributes['price'] - int - contains the product price
+ * $this->attributes['created_at'] - timestamp - contains the product creation date
+ * $this->attributes['updated_at'] - timestamp - contains the product update date
+ * $this->items - Item[] - contains the associated items
+ */
 class Product extends Model
 {
     //
@@ -19,7 +32,7 @@ class Product extends Model
 
     public function getName()
     {
-        return strtoupper( $this->attributes['name']);
+        return strtoupper($this->attributes['name']);
     }
 
     public function setName($name)
@@ -43,7 +56,7 @@ class Product extends Model
 
     }
 
-    public function setImage($image) 
+    public function setImage($image)
     {
         $this->attributes['image'] = $image;
     }
@@ -60,7 +73,7 @@ class Product extends Model
 
     public function getCreatedAt()
     {
-        return $this->attributes['created_at'] ;
+        return $this->attributes['created_at'];
     }
 
     public function setCreatedAt($createdAt)
@@ -89,14 +102,31 @@ class Product extends Model
             "image" => "image"
         ]);
     }
-    
-//This function will calculate the total price of the products in the cart by multiplying the price of each product by its quantity and summing them up.
+
+    //This function will calculate the total price of the products in the cart by multiplying the price of each product by its quantity and summing them up.
     public static function sumPricesByQuantity($products, $productsInSession)
     {
         $total = 0;
-        foreach($products as $product){
+        foreach ($products as $product) {
             $total = $total + ($product->getPrice() * $productsInSession[$product->getId()]);
         }
         return $total;
     }
+
+    public function items()
+    {
+        return $this->hasMany(Item::class);
+    }
+
+    public function getItems()
+    {
+        return $this->items;
+    }
+
+    public function setItems($items)
+    {
+        $this->items = $items;
+    }
+
+
 }
