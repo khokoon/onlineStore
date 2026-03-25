@@ -33,8 +33,8 @@
         <div class="row">
             <div class="text-end">
                 <a class="btn btn-outline-secondary mb-2"><b>Total to pay:</b> ${{ $viewData["total"] }}</a>
-                
-                //Only show the purchase and delete buttons if there are products in the cart
+
+                <!-- Only show the purchase and delete buttons if there are products in the cart -->
                 
                 @if (count($viewData['products']) > 0)  
                 <a href="{{ route('cart.purchase') }}" class="btn bg-primary text-white mb-2">Purchase</a>
