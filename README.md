@@ -11,10 +11,22 @@ A robust and scalable online store application built with PHP and the Laravel fr
 - **Shopping Cart & Checkout:** Add to cart functionality with secure checkout.
 - **Admin Dashboard:** Manage products, track orders, and view sales analytics.
 
+  ## Features in Details
+
+- User Authentication
+- Product Management
+- Category System
+- Image Upload
+- Cart System
+- Order Management
+- Admin Dashboard
+- Soft Delete
+- Responsive UI
+
 ## 🛠️ Tech Stack
-- **Backend:** PHP 8.x, Laravel 11.x
+- **Backend:** PHP 8.x, Laravel 12.x
 - **Database:** MySQL
-- **Frontend:** Blade, Tailwind CSS / Bootstrap
+- **Frontend:** Blade templete.
 - **Tools:** Git, Composer, NPM
 
 ## 💻 Installation & Setup
@@ -42,3 +54,22 @@ A robust and scalable online store application built with PHP and the Laravel fr
    ```bash
    php artisan serve
    ```
+   ## Screenshots
+
+(add screenshots)
+
+## Database Design
+
+(add ER diagram)
+
+## API Endpoints
+
+(add sample APIs)
+
+## Future Improvements
+
+- Payment Gateway
+- Docker Support
+- Unit Testing
+- CI/CD
+
